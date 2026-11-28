@@ -64,18 +64,24 @@ export function useTodos() {
     (todo) => todo.completed
   ).length;
 
-  const filteredTodos = todos.filter((todo) => {
-    const matchesSearch = todo.title
-      .toLowerCase()
-      .includes(search.trim().toLowerCase());
-    const matchesFilter = 
+  function getFilteredTodos(
+    filterType: "all" | "active" | "completed"
+  ) {
+    return todos.filter((todo) => {
+      const matchesSearch = todo.title
+        .toLowerCase()
+        .includes(search.trim().toLowerCase());
 
-      filter === "all" ||
-      (filter === "active" && !todo.completed) ||
-      (filter === "completed" && todo.completed);
+      const matchesFilter =
+        filterType === "all" ||
+        (filterType === "active" && !todo.completed) ||
+        (filterType === "completed" && todo.completed);
 
-    return matchesSearch && matchesFilter;
-  });
+      return matchesSearch && matchesFilter;
+    });
+  }
+
+  const filteredTodos = getFilteredTodos(filter);
 
   function editTodo (id: number, newTitle: string){
     setTodos((prevTodo) =>
@@ -100,6 +106,7 @@ export function useTodos() {
     filter,
     setFilter,
     filteredTodos,
+    getFilteredTodos,
     search,
     setSearch,
   };
