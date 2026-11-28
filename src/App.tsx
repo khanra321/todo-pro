@@ -4,25 +4,15 @@ import { useEffect, useState } from "react";
 import { useTodos } from "./features/todos/hooks/useTodos";
 import { Dashboard } from "./pages/Dashboard";
 import { DashboardLayout } from "./components/layout/DashboardLayout";
-
+import { TodoManagement } from "./features/todos/components/TodoManagement";
 
 export default function App() {
-  const {
-    task,
-    setTask,
-    todos,
-    addTodo,
-    toggleChecked,
-    removeTodo,
-    lenTodo,
-    completedCount,
-    editTodo,
-    filter,
-    setFilter,
-    filteredTodos,
-    search,
-    setSearch,
-  } = useTodos();
+
+  // Todo State
+  const todoState = useTodos();
+
+  // Header Search
+  const {search, setSearch,} = todoState;
 
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [activePage, setActivePage] = useState("dashboard");
@@ -33,6 +23,12 @@ export default function App() {
       theme === "dark"
     );
   }, [theme]);
+  
+  useEffect(() => {
+  if (activePage === "completed") {
+    todoState.setFilter("completed");
+  }
+}, [activePage]);
 
   function handleThemeToggle() {
     setTheme((prevTheme) =>
@@ -50,26 +46,11 @@ export default function App() {
       onSearchChange={setSearch}
     >
       {activePage === "dashboard" && (
-        <Dashboard
-          task={task}
-          setTask={setTask}
-          todos={todos}
-          filteredTodos={filteredTodos}
-          addTodo={addTodo}
-          toggleChecked={toggleChecked}
-          removeTodo={removeTodo}
-          editTodo={editTodo}
-          lenTodo={lenTodo}
-          completedCount={completedCount}
-          filter={filter}
-          setFilter={setFilter}
-          search={search}
-          setSearch={setSearch}
-        />
+        <Dashboard {...todoState}/>
       )}
 
       {activePage === "tasks" && (
-        <h2 className="text-2xl font-bold">My Tasks</h2>
+        <TodoManagement {...todoState}/>
       )}
 
       {activePage === "today" && (
@@ -81,7 +62,11 @@ export default function App() {
       )}
 
       {activePage === "completed" && (
-        <h2 className="text-2xl font-bold">Completed</h2>
+        <TodoManagement
+          {...todoState}
+          filteredTodos={todoState.getFilteredTodos(todoState.filter)}
+          filter="completed"
+        />
       )}
 
       {activePage === "settings" && (
