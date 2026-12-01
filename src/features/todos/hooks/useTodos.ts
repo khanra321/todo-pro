@@ -8,20 +8,23 @@ export function useTodos() {
   const [task, setTask] = useState<string>("");
 
   const [todos, setTodos] = useState<Todo[]>(() => {
-    try {
-      const savedTodos = localStorage.getItem(STORAGE_KEY);
+    const savedTodos = localStorage.getItem(STORAGE_KEY);
 
-      return savedTodos ? JSON.parse(savedTodos) as Todo[] : [];
-    } catch {
-      return [];
-    }
+    if (!savedTodos) return [];
+
+    const parsedTodos: Todo[] = JSON.parse(savedTodos);
+
+    return parsedTodos.map((todo) => ({
+      ...todo,
+      createdAt: todo.createdAt ?? new Date().toISOString(),
+    }));
   });
 
   const [search, setSearch] = useState("");
 
   const [filter, setFilter] = useState<
-  "all" | "active" | "completed"
->("all");
+    "all" | "active" | "completed"
+  >("all");
 
 
 
@@ -36,6 +39,7 @@ export function useTodos() {
       id: Date.now(),
       title: task.trim(),
       completed: false,
+      createdAt: new Date().toISOString(),
     };
 
     setTodos((prevTodos) => [...prevTodos, newTodo]);
@@ -63,6 +67,13 @@ export function useTodos() {
   const completedCount = todos.filter(
     (todo) => todo.completed
   ).length;
+
+  const todayTodos = todos.filter((todo) => {
+    const todoDate = new Date(todo.createdAt).toDateString();
+    const today = new Date().toDateString();
+
+    return todoDate === today;
+  });
 
   function getFilteredTodos(
     filterType: "all" | "active" | "completed"
@@ -105,6 +116,7 @@ export function useTodos() {
     editTodo,
     filter,
     setFilter,
+    todayTodos,
     filteredTodos,
     getFilteredTodos,
     search,
