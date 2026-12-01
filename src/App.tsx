@@ -54,7 +54,10 @@ export default function App() {
       )}
 
       {activePage === "today" && (
-        <h2 className="text-2xl font-bold">Today</h2>
+        <TodoManagement
+          {...todoState}
+          filteredTodos={todoState.todayTodos}
+        />
       )}
 
       {activePage === "upcoming" && (
