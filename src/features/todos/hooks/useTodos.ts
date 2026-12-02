@@ -91,6 +91,22 @@ export function useTodos() {
       return matchesSearch && matchesFilter;
     });
   }
+  function getTodayFilteredTodos(
+    filterType: "all" | "active" | "completed"
+  ) {
+    return todayTodos.filter((todo) => {
+      const matchesSearch = todo.title
+        .toLowerCase()
+        .includes(search.trim().toLowerCase());
+
+      const matchesFilter =
+        filterType === "all" ||
+        (filterType === "active" && !todo.completed) ||
+        (filterType === "completed" && todo.completed);
+
+      return matchesSearch && matchesFilter;
+    });
+  }
 
   const filteredTodos = getFilteredTodos(filter);
 
@@ -116,9 +132,10 @@ export function useTodos() {
     editTodo,
     filter,
     setFilter,
-    todayTodos,
     filteredTodos,
     getFilteredTodos,
+    todayTodos,
+    getTodayFilteredTodos,
     search,
     setSearch,
   };
