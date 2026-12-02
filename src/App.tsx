@@ -56,7 +56,7 @@ export default function App() {
       {activePage === "today" && (
         <TodoManagement
           {...todoState}
-          filteredTodos={todoState.todayTodos}
+          filteredTodos={todoState.getTodayFilteredTodos(todoState.filter)}
         />
       )}
 
