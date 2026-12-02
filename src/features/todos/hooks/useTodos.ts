@@ -16,7 +16,7 @@ export function useTodos() {
 
     return parsedTodos.map((todo) => ({
       ...todo,
-      createdAt: todo.createdAt ?? new Date().toISOString(),
+      createdAt: todo.createdAt ?? "",
     }));
   });
 
@@ -69,11 +69,18 @@ export function useTodos() {
   ).length;
 
   const todayTodos = todos.filter((todo) => {
-    const todoDate = new Date(todo.createdAt).toDateString();
-    const today = new Date().toDateString();
+    if (!todo.createdAt) return false;
 
-    return todoDate === today;
+    const todoDate = new Date(todo.createdAt);
+    const today = new Date();
+
+    return (
+      todoDate.getDate() === today.getDate() &&
+      todoDate.getMonth() === today.getMonth() &&
+      todoDate.getFullYear() === today.getFullYear()
+    );
   });
+
 
   function getFilteredTodos(
     filterType: "all" | "active" | "completed"
