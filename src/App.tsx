@@ -68,7 +68,6 @@ export default function App() {
         <TodoManagement
           {...todoState}
           filteredTodos={todoState.getFilteredTodos(todoState.filter)}
-          filter="completed"
         />
       )}
 
