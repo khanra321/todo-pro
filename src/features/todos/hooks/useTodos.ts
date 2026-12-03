@@ -85,6 +85,33 @@ export function useTodos() {
     );
   });
 
+  const todayDate = new Date();
+  const todayString = [
+    todayDate.getFullYear(),
+    String(todayDate.getMonth() + 1).padStart(2, "0"),
+    String(todayDate.getDate()).padStart(2, "0"),
+  ].join("-");
+
+  const upcomingTodos = todos.filter((todo) => {
+    return todo.dueDate && todo.dueDate > todayString;
+  });
+
+  function getUpcomingFilteredTodos(
+    filterType: "all" | "active" | "completed"
+  ) {
+    return upcomingTodos.filter((todo) => {
+      const matchesSearch = todo.title
+        .toLowerCase()
+        .includes(search.trim().toLowerCase());
+
+      const matchesFilter =
+        filterType === "all" ||
+        (filterType === "active" && !todo.completed) ||
+        (filterType === "completed" && todo.completed);
+
+      return matchesSearch && matchesFilter;
+    });
+  }
 
   function getFilteredTodos(
     filterType: "all" | "active" | "completed"
@@ -151,6 +178,8 @@ export function useTodos() {
     setSearch,
     dueDate,
     setDueDate,
+    upcomingTodos,
+    getUpcomingFilteredTodos,
   };
 }
  

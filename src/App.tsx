@@ -61,7 +61,12 @@ export default function App() {
       )}
 
       {activePage === "upcoming" && (
-        <h2 className="text-2xl font-bold">Upcoming</h2>
+        <TodoManagement
+          {...todoState}
+          filteredTodos={todoState.getUpcomingFilteredTodos(
+            todoState.filter
+          )}
+        />
       )}
 
       {activePage === "completed" && (
