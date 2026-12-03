@@ -17,6 +17,8 @@ type DashboardProps = {
   setFilter: (filter: "all" | "active" | "completed") => void;
   search: string;
   setSearch: (search: string) => void;
+  dueDate: string;
+  setDueDate: (value: string) => void;
 };
 
 export function Dashboard({
@@ -34,6 +36,8 @@ export function Dashboard({
   setFilter,
   search,
   setSearch,
+  dueDate,
+  setDueDate,
 }: DashboardProps) {
   const pendingCount = lenTodo - completedCount;
 
@@ -127,6 +131,8 @@ export function Dashboard({
         setFilter={setFilter}
         search={search}
         setSearch={setSearch}
+        dueDate={dueDate}
+        setDueDate={setDueDate}
       />
 
     </div>

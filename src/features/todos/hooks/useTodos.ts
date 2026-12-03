@@ -26,6 +26,8 @@ export function useTodos() {
     "all" | "active" | "completed"
   >("all");
 
+  const [dueDate, setDueDate] = useState<string>("");
+
 
 
   useEffect(() => {
@@ -40,10 +42,12 @@ export function useTodos() {
       title: task.trim(),
       completed: false,
       createdAt: new Date().toISOString(),
+      dueDate: dueDate,
     };
 
     setTodos((prevTodos) => [...prevTodos, newTodo]);
     setTask("");
+    setDueDate("");
   }
 
   function toggleChecked(id: number) {
@@ -145,6 +149,8 @@ export function useTodos() {
     getTodayFilteredTodos,
     search,
     setSearch,
+    dueDate,
+    setDueDate,
   };
 }
  

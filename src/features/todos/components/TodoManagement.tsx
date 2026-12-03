@@ -22,6 +22,8 @@ type TodoManagementProps = {
   setFilter: (filter: "all" | "active" | "completed") => void;
   search: string;
   setSearch: (search: string) => void;
+  dueDate: string;
+  setDueDate: (value: string) => void;
 };
 
 export function TodoManagement({
@@ -39,6 +41,8 @@ export function TodoManagement({
   setFilter,
   search,
   setSearch,
+  dueDate,
+  setDueDate,
 }: TodoManagementProps) {
   return (
     <section className="rounded-xl border border-green-600 bg-white p-3 dark:border-slate-700 dark:bg-slate-900 sm:p-5">
@@ -59,6 +63,9 @@ export function TodoManagement({
         task={task}
         onTaskChange={setTask}
         onAdd={addTodo}
+        dueDate={dueDate}
+        onDueDateChange={setDueDate}
+
       />
 
       {/* Search and Filter */}
