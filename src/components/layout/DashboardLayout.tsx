@@ -71,14 +71,14 @@ export function DashboardLayout({
         />
 
         {/* Main Content */}
-        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto ">
-          <div className="p-3 sm:p-6">
+        <main className="flex flex-col min-h-0 min-w-0 flex-1 overflow-y-auto ">
+          <div className="flex-1 p-3 sm:p-6">
             {children}
           </div>
           
 
           {/* Footer */}
-          <div className="mt-3 p-0">
+          <div className="mt-auto">
             <Footer />
           </div>
           
