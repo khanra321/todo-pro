@@ -13,6 +13,7 @@ const navigationItems = [
   { id: "today", label: "Today", icon: "◷" },
   { id: "upcoming", label: "Upcoming", icon: "▣" },
   { id: "completed", label: "Completed", icon: "✓" },
+  { id: "overdue",label: "Overdue",icon: "o",}
 ];
 
 export function Sidebar({
