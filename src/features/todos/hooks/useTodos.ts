@@ -96,10 +96,35 @@ export function useTodos() {
     return todo.dueDate && todo.dueDate > todayString;
   });
 
+  const overdueTodos = todos.filter((todo) => {
+    return (
+      todo.dueDate &&
+      todo.dueDate < todayString &&
+      !todo.completed
+    );
+  });
+
   function getUpcomingFilteredTodos(
     filterType: "all" | "active" | "completed"
   ) {
     return upcomingTodos.filter((todo) => {
+      const matchesSearch = todo.title
+        .toLowerCase()
+        .includes(search.trim().toLowerCase());
+
+      const matchesFilter =
+        filterType === "all" ||
+        (filterType === "active" && !todo.completed) ||
+        (filterType === "completed" && todo.completed);
+
+      return matchesSearch && matchesFilter;
+    });
+  }
+
+  function getOverdueFilteredTodos(
+    filterType: "all" | "active" | "completed"
+  ) {
+    return overdueTodos.filter((todo) => {
       const matchesSearch = todo.title
         .toLowerCase()
         .includes(search.trim().toLowerCase());
@@ -180,6 +205,8 @@ export function useTodos() {
     setDueDate,
     upcomingTodos,
     getUpcomingFilteredTodos,
+    overdueTodos,
+    getOverdueFilteredTodos,
   };
 }
  
