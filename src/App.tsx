@@ -35,13 +35,22 @@ export default function App() {
       prevTheme === "light" ? "dark" : "light"
     );
   }
+  function handleNavigate(page: string) {
+    setActivePage(page);
+
+    if (page === "completed") {
+      todoState.setFilter("completed");
+    } else {
+      todoState.setFilter("all");
+    }
+  }
 
   return (
     <DashboardLayout
       theme={theme}
       onThemeToggle={handleThemeToggle}
       activePage={activePage}
-      onNavigate={setActivePage}
+      onNavigate={handleNavigate}
       search={search}
       onSearchChange={setSearch}
     >
