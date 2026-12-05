@@ -45,7 +45,7 @@ export function useTodos() {
       dueDate: dueDate,
     };
 
-    setTodos((prevTodos) => [...prevTodos, newTodo]);
+    setTodos((prevTodos) => [newTodo, ...prevTodos]);
     setTask("");
     setDueDate("");
   }
