@@ -6,30 +6,37 @@ type TodoItemProps = {
   todo: Todo;
   onToggle: (id: number) => void;
   onDelete: (id: number) => void;
-  onEdit:(id: number, newTitle: string) => void;
+  onEdit: (id: number, newTitle: string) => void;
 };
 
-export  function TodoItem({
+export function TodoItem({
   todo,
   onToggle,
   onDelete,
   onEdit,
- }: TodoItemProps) {
+}: TodoItemProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [editTitle, setEditTitle] = useState(todo.title);
 
-  function handleSave(){
-    if(editTitle.trim() === "") return;
+  function handleSave() {
+    if (editTitle.trim() === "") return;
 
     onEdit(todo.id, editTitle.trim());
     setIsEditing(false);
 
   }
-  function handleCancel(){
+  function handleCancel() {
     setEditTitle(todo.title);
     setIsEditing(false);
 
-  } 
+  }
+  const createdDate = todo.createdAt
+    ? new Date(todo.createdAt).toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    })
+    : "Date unavailable";
 
 
   return (
@@ -40,27 +47,42 @@ export  function TodoItem({
         onChange={() => onToggle(todo.id)}
         className="size-5 shrink-0 accent-green-600"
       />
-      {isEditing ?(
-          <input
+      {isEditing ? (
+        <input
           type="text"
           value={editTitle}
           onChange={(e) => setEditTitle(e.target.value)}
           className="min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-slate-800 outline-none focus:border-green-500 focus:ring-2 focus:ring-green-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:ring-green-900"
-          autoFocus 
-          /> 
-      ):(
-        <span
-          className={`min-w-0 flex-1 break-words ${
-            todo.completed
+          autoFocus
+        />
+      ) : (
+        <div className="min-w-0 flex-1">
+          <span
+            className={`block break-words ${todo.completed
               ? "text-slate-400 line-through dark:text-slate-500"
               : "text-slate-700 dark:text-slate-200"
-          }`}
-        >
-          {todo.title}
-        </span>
+              }`}
+          >
+            {todo.title}
+          </span>
+
+          <div className="mt-1 flex flex-wrap gap-x-3 text-xs text-slate-400 dark:text-slate-500">
+            <span>Created: {createdDate}</span>
+
+            {todo.dueDate && (
+              <span className="text-red-400 dark:text-red-400">
+                Due: {new Date(todo.dueDate + "T00:00:00").toLocaleDateString("en-GB", {
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                })}
+              </span>
+            )}
+          </div>
+        </div>
       )}
 
-      {isEditing ?(
+      {isEditing ? (
         <>
           <button
             onClick={handleSave}
@@ -75,7 +97,7 @@ export  function TodoItem({
             cancel
           </button>
         </>
-      ):(
+      ) : (
         <>
           <button
             onClick={() => setIsEditing(true)}
@@ -84,7 +106,7 @@ export  function TodoItem({
             Edit
           </button>
         </>
-        
+
       )}
 
       <button
