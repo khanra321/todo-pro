@@ -26,8 +26,15 @@ export function useTodos() {
     "all" | "active" | "completed"
   >("all");
 
-  const [dueDate, setDueDate] = useState<string>("");
+  const [dueDate, setDueDate] = useState<string>(() => {
+    const today: Date = new Date();
 
+    return [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0"),
+    ].join("-");
+  });
 
 
   useEffect(() => {
@@ -47,7 +54,7 @@ export function useTodos() {
 
     setTodos((prevTodos) => [newTodo, ...prevTodos]);
     setTask("");
-    setDueDate("");
+    // setDueDate("");
   }
 
   function toggleChecked(id: number) {
@@ -72,18 +79,19 @@ export function useTodos() {
     (todo) => todo.completed
   ).length;
 
-  const todayTodos = todos.filter((todo) => {
-    if (!todo.createdAt) return false;
+ 
+  // const todayTodos = todos.filter((todo) => {
+  //   if (!todo.createdAt) return false;
 
-    const todoDate = new Date(todo.createdAt);
-    const today = new Date();
+  //   const todoDate = new Date(todo.createdAt);
+  //   const today = new Date();
 
-    return (
-      todoDate.getDate() === today.getDate() &&
-      todoDate.getMonth() === today.getMonth() &&
-      todoDate.getFullYear() === today.getFullYear()
-    );
-  });
+  //   return (
+  //     todoDate.getDate() === today.getDate() &&
+  //     todoDate.getMonth() === today.getMonth() &&
+  //     todoDate.getFullYear() === today.getFullYear()
+  //   );
+  // });
 
   const todayDate = new Date();
   const todayString = [
@@ -91,6 +99,10 @@ export function useTodos() {
     String(todayDate.getMonth() + 1).padStart(2, "0"),
     String(todayDate.getDate()).padStart(2, "0"),
   ].join("-");
+
+  const todayTodos: Todo[] = todos.filter(
+    (todo: Todo) => todo.dueDate === todayString
+  );
 
   const upcomingTodos = todos.filter((todo) => {
     return todo.dueDate && todo.dueDate > todayString;
