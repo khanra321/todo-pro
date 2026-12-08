@@ -12,7 +12,7 @@ export default function App() {
   const todoState = useTodos();
 
   // Header Search
-  const {search, setSearch,} = todoState;
+  const { search, setSearch, } = todoState;
 
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [activePage, setActivePage] = useState("dashboard");
@@ -23,12 +23,12 @@ export default function App() {
       theme === "dark"
     );
   }, [theme]);
-  
+
   useEffect(() => {
-  if (activePage === "completed") {
-    todoState.setFilter("completed");
-  }
-}, [activePage]);
+    if (activePage === "completed") {
+      todoState.setFilter("completed");
+    }
+  }, [activePage]);
 
   function handleThemeToggle() {
     setTheme((prevTheme) =>
@@ -55,18 +55,34 @@ export default function App() {
       onSearchChange={setSearch}
     >
       {activePage === "dashboard" && (
-        <Dashboard {...todoState}/>
+        <Dashboard {...todoState} />
       )}
 
       {activePage === "tasks" && (
-        <TodoManagement {...todoState}/>
+        <TodoManagement {...todoState} />
       )}
 
       {activePage === "today" && (
-        <TodoManagement
-          {...todoState}
-          filteredTodos={todoState.getTodayFilteredTodos(todoState.filter)}
-        />
+        todoState.getTodayFilteredTodos(todoState.filter).length === 0 ? (
+          <div className="flex min-h-[300px] flex-col items-center justify-center text-center">
+            <div className="text-3xl mb-4 rounded-full bg-green-100 p-5 dark:bg-green-900/30">
+              😜
+            </div>
+
+            <h2 className="text-xl font-semibold text-slate-700 dark:text-white">
+              No tasks for today!
+            </h2>
+
+            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+              You have nothing scheduled for today. Enjoy your day!
+            </p>
+          </div>
+        ) : (
+          <TodoManagement
+            {...todoState}
+            filteredTodos={todoState.getTodayFilteredTodos(todoState.filter)}
+          />
+        )
       )}
 
       {activePage === "upcoming" && (
