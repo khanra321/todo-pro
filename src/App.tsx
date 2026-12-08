@@ -86,12 +86,28 @@ export default function App() {
       )}
 
       {activePage === "upcoming" && (
-        <TodoManagement
-          {...todoState}
-          filteredTodos={todoState.getUpcomingFilteredTodos(
-            todoState.filter
-          )}
-        />
+        todoState.getUpcomingFilteredTodos(todoState.filter).length === 0 ? (
+          <div className="flex min-h-[300px] flex-col items-center justify-center text-center">
+            <div className="mb-4 rounded-full bg-blue-100 p-5 dark:bg-blue-900/30">
+              <span className="text-4xl">📅</span>
+            </div>
+
+            <h2 className="text-xl font-semibold text-slate-700 dark:text-white">
+              No upcoming tasks!
+            </h2>
+
+            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+              You don't have any tasks scheduled for upcoming days.
+            </p>
+          </div>
+        ) : (
+          <TodoManagement
+            {...todoState}
+            filteredTodos={todoState.getUpcomingFilteredTodos(
+              todoState.filter
+            )}
+          />
+        )
       )}
 
       {activePage === "completed" && (
