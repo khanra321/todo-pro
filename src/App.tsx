@@ -117,12 +117,28 @@ export default function App() {
         />
       )}
       {activePage === "overdue" && (
-        <TodoManagement
-          {...todoState}
-          filteredTodos={todoState.getOverdueFilteredTodos(
-            todoState.filter
-          )}
-        />
+        todoState.getOverdueFilteredTodos(todoState.filter).length === 0 ? (
+          <div className="flex min-h-[300px] flex-col items-center justify-center text-center">
+            <div className="mb-4 rounded-full bg-red-100 p-5 dark:bg-red-900/30">
+              <span className="text-4xl">🎉</span>
+            </div>
+
+            <h2 className="text-xl font-semibold text-slate-700 dark:text-white">
+              No overdue tasks!
+            </h2>
+
+            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+              Great job! You have no pending overdue tasks.
+            </p>
+          </div>
+        ) : (
+          <TodoManagement
+            {...todoState}
+            filteredTodos={todoState.getOverdueFilteredTodos(
+              todoState.filter
+            )}
+          />
+        )
       )}
 
       {activePage === "settings" && (
