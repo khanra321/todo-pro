@@ -34,7 +34,7 @@ export function TodoForm({
         type="date"
         value={dueDate}
         onChange={(e) => onDueDateChange(e.target.value)}
-        className="rounded-lg border border-green-800 bg-white px-3 py-2 text-slate-700 outline-none focus:border-green-500 dark:border-green-600 dark:bg-slate-800 dark:text-white"
+        className="rounded-lg border border-green-800 bg-white px-3 py-2 text-slate-700 outline-none focus:border-green-500 dark:border-green-600 dark:bg-slate-800 dark:text-white dark:[&::-webkit-calendar-picker-indicator]:invert"
       />
 
       <button
