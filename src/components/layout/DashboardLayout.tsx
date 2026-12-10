@@ -43,6 +43,7 @@ export function DashboardLayout({
         }
         search = {search}
         onSearchChange={onSearchChange}
+        onNavigate={onNavigate}
       />
 
       {/* Main Layout */}
