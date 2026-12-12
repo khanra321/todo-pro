@@ -23,7 +23,7 @@ export function Profile() {
       {/* Profile Card */}
       <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
 
-        <div className="flex flex-col items-center gap-4 sm:flex-row">
+        <div className="flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap">
 
           {/* Avatar */}
           <div className="flex size-20 items-center justify-center rounded-full bg-green-100 text-3xl font-bold text-green-700 dark:bg-green-500/20 dark:text-green-300">
@@ -33,17 +33,30 @@ export function Profile() {
           {/* User Info */}
           <div className="text-center sm:text-left">
             <h3 className="text-xl font-semibold text-slate-800 dark:text-white">
-              User
+              {name}
             </h3>
+            <p className="text-sm text-slate-500 dark:text-slate-400">
+              {email}
+            </p>
 
             <p className="text-sm text-slate-500 dark:text-slate-400">
               Personal Account
             </p>
           </div>
+          {/*Edit frofile button*/}
 
           <button
             type="button"
             onClick={() => setIsEditing(true)}
+            // onClick={() => {
+            //   if (name.trim() === "" || email.trim() === "") {
+            //     return;
+            //   }
+
+            //   setName(name.trim());
+            //   setEmail(email.trim());
+            //   setIsEditing(false);
+            // }}
             className="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700"
           >
             Edit Profile
@@ -91,7 +104,15 @@ export function Profile() {
 
                 <button
                   type="button"
-                  onClick={() => setIsEditing(false)}
+                  onClick={() => {
+                    if (name.trim() === "" || email.trim() === "") {
+                      return;
+                    }
+
+                    setName(name.trim());
+                    setEmail(email.trim());
+                    setIsEditing(false);
+                  }}
                   className="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700"
                 >
                   Save Changes
