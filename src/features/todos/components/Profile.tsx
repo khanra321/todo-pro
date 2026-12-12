@@ -2,8 +2,13 @@ import { useState } from "react";
 
 export function Profile() {
   const [isEditing, setIsEditing] = useState(false);
-  const [name, setName] = useState("User");
-  const [email, setEmail] = useState("user@example.com");
+  const [name, setName] = useState(() => {
+    return localStorage.getItem("profile-name") || "User";
+  });
+
+  const [email, setEmail] = useState(() => {
+    return localStorage.getItem("profile-email") || "user@example.com";
+  });
 
 
   return (
@@ -111,6 +116,10 @@ export function Profile() {
 
                     setName(name.trim());
                     setEmail(email.trim());
+
+                    localStorage.setItem("profile-name", name.trim());
+                    localStorage.setItem("profile-email", email.trim());
+                    
                     setIsEditing(false);
                   }}
                   className="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700"
