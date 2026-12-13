@@ -32,7 +32,7 @@ export function Profile() {
 
           {/* Avatar */}
           <div className="flex size-20 items-center justify-center rounded-full bg-green-100 text-3xl font-bold text-green-700 dark:bg-green-500/20 dark:text-green-300">
-            U
+            {name.charAt(0).toUpperCase()}
           </div>
 
           {/* User Info */}
@@ -53,15 +53,6 @@ export function Profile() {
           <button
             type="button"
             onClick={() => setIsEditing(true)}
-            // onClick={() => {
-            //   if (name.trim() === "" || email.trim() === "") {
-            //     return;
-            //   }
-
-            //   setName(name.trim());
-            //   setEmail(email.trim());
-            //   setIsEditing(false);
-            // }}
             className="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700"
           >
             Edit Profile
@@ -114,12 +105,21 @@ export function Profile() {
                       return;
                     }
 
-                    setName(name.trim());
-                    setEmail(email.trim());
+                    const updatedName = name.trim();
+                    const updatedEmail = email.trim();
 
-                    localStorage.setItem("profile-name", name.trim());
-                    localStorage.setItem("profile-email", email.trim());
-                    
+                    setName(updatedName);
+                    setEmail(updatedEmail);
+
+                    localStorage.setItem("profile-name", updatedName);
+                    localStorage.setItem("profile-email", updatedEmail);
+
+                    window.dispatchEvent(
+                      new CustomEvent("profile-updated", {
+                        detail: { name: updatedName },
+                      })
+                    );
+
                     setIsEditing(false);
                   }}
                   className="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700"
