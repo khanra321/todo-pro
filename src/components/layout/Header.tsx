@@ -1,4 +1,6 @@
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
+
 type HeaderProps = {
   theme: "light" | "dark";
   onThemeToggle: () => void;
@@ -20,6 +22,23 @@ export function Header({
 }: HeaderProps) {
   const [notificationOpen, setNotificationOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+
+  const [userName, setUserName] = useState(
+    () => localStorage.getItem("profile-name") || "User"
+  );
+
+  useEffect(() => {
+    function handleProfileUpdate(event: Event) {
+      const customEvent = event as CustomEvent<{ name: string }>;
+      setUserName(customEvent.detail.name);
+    }
+
+    window.addEventListener("profile-updated", handleProfileUpdate);
+
+    return () => {
+      window.removeEventListener("profile-updated", handleProfileUpdate);
+    };
+  }, []);
   return (
     <header className="relative z-50 flex h-16 shrink-0 items-center justify-between border-b border-green-600 bg-white px-3 dark:border-slate-700 dark:bg-slate-900 sm:px-6">
 
@@ -73,7 +92,7 @@ export function Header({
           <input
             type="text"
             value={search}
-            onChange = {(e) => onSearchChange(e.target.value)}
+            onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search tasks..."
             className="w-44 bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400 dark:text-white"
           />
@@ -142,11 +161,11 @@ export function Header({
             className="flex items-center gap-2 rounded-lg p-1 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <div className="flex size-9 items-center justify-center rounded-full bg-green-100 font-bold text-green-700 dark:bg-green-500/20 dark:text-green-300">
-              U
+              {userName.charAt(0).toUpperCase()}
             </div>
 
             <span className="hidden text-sm font-medium text-slate-700 dark:text-white lg:block">
-              User
+              {userName}
             </span>
           </button>
 
@@ -155,7 +174,7 @@ export function Header({
 
               <div className="border-b border-slate-200 px-3 py-2 dark:border-slate-700">
                 <p className="text-sm font-semibold text-slate-800 dark:text-white">
-                  User
+                  {userName}
                 </p>
 
                 <p className="text-xs text-slate-500">
@@ -165,7 +184,7 @@ export function Header({
 
               <button
                 type="button"
-                onClick={() =>{
+                onClick={() => {
                   setProfileOpen(false);
                   onNavigate("profile");
                 }}
