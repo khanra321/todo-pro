@@ -136,6 +136,16 @@ export function Header({
                 <p className="mt-1 text-xs text-slate-400">
                   Your workspace is ready.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setNotificationOpen(false);
+                    onNavigate("notifications");
+                  }}
+                  className="mt-4 w-full rounded-lg bg-green-600 px-3 py-2 text-sm font-medium text-white hover:bg-green-700"
+                >
+                  Notification Settings
+                </button>
               </div>
             </div>
           )}
