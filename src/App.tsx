@@ -6,7 +6,7 @@ import { Dashboard } from "./pages/Dashboard";
 import { DashboardLayout } from "./components/layout/DashboardLayout";
 import { TodoManagement } from "./features/todos/components/TodoManagement";
 import { Profile } from "./features/todos/components/Profile";
-
+import { NotificationSettings } from "./features/todos/components/NotificationSettings";
 
 
 
@@ -145,10 +145,15 @@ export default function App() {
         )
       )}
 
-      {activePage === "profile" && <Profile />}
 
       {activePage === "settings" && (
         <h2 className="text-2xl font-bold">Settings</h2>
+      )}
+
+      {activePage === "profile" && <Profile />}
+
+      {activePage === "notifications" && (
+        <NotificationSettings />
       )}
     </DashboardLayout>
   );
