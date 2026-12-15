@@ -1,5 +1,7 @@
 
 import { useEffect, useState } from "react";
+import { useNotifications } from "../../features/todos/hooks/useNotifications.ts";
+import type { Todo } from "../../features/todos/types/todo.types";
 
 type HeaderProps = {
   theme: "light" | "dark";
@@ -9,6 +11,7 @@ type HeaderProps = {
   search: string;
   onSearchChange: (value: string) => void;
   onNavigate: (page: string) => void;
+  todos: Todo[];
 };
 
 export function Header({
@@ -19,9 +22,16 @@ export function Header({
   search,
   onSearchChange,
   onNavigate,
+  todos,
 }: HeaderProps) {
   const [notificationOpen, setNotificationOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+
+  const {
+    notifications,
+    unreadCount,
+    markAsRead,
+  } = useNotifications(todos);
 
   const [userName, setUserName] = useState(
     () => localStorage.getItem("profile-name") || "User"
@@ -103,17 +113,21 @@ export function Header({
           <button
             type="button"
             onClick={() => setNotificationOpen((prev) => !prev)}
-            aria-label="Notifications"
-            aria-expanded={notificationOpen}
             className="relative rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+            aria-label="Notifications"
           >
-            <span className="text-xl">♧</span>
+            🔔
 
-            <span className="absolute right-1 top-1 size-2 rounded-full bg-red-500" />
+            {unreadCount > 0 && (
+              <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-red-500 text-xs text-white">
+                {unreadCount > 9 ? "9+" : unreadCount}
+              </span>
+            )}
           </button>
 
           {notificationOpen && (
-            <div className="absolute right-0 top-12 z-50 w-72 rounded-xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-700 dark:bg-slate-900">
+            <div className="absolute right-0 top-12 z-50 w-80 rounded-xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-700 dark:bg-slate-900">
+
               <div className="flex items-center justify-between">
                 <h3 className="font-semibold text-slate-800 dark:text-white">
                   Notifications
@@ -122,31 +136,63 @@ export function Header({
                 <button
                   type="button"
                   onClick={() => setNotificationOpen(false)}
-                  className="text-slate-500 hover:text-slate-800 dark:hover:text-white"
+                  className="text-slate-500"
                 >
                   ✕
                 </button>
               </div>
 
-              <div className="mt-4 border-t border-slate-200 pt-3 dark:border-slate-700">
-                <p className="text-sm text-slate-600 dark:text-slate-300">
-                  Welcome to Todo Pro!
-                </p>
+              <div className="mt-4 max-h-72 space-y-3 overflow-y-auto">
 
-                <p className="mt-1 text-xs text-slate-400">
-                  Your workspace is ready.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setNotificationOpen(false);
-                    onNavigate("notifications");
-                  }}
-                  className="mt-4 w-full rounded-lg bg-green-600 px-3 py-2 text-sm font-medium text-white hover:bg-green-700"
-                >
-                  Notification Settings
-                </button>
+                {notifications.length === 0 ? (
+                  <p className="py-6 text-center text-sm text-slate-500">
+                    No notifications yet.
+                  </p>
+                ) : (
+                  notifications.map((notification) => (
+                    <button
+                      key={`${notification.type}-${notification.id}`}
+                      type="button"
+                      onClick={() => {
+                        markAsRead(notification.id, notification.type);
+                        setNotificationOpen(false);
+                        onNavigate("tasks");
+                      }}
+                      className={`w-full rounded-lg border p-3 text-left ${notification.read
+                          ? "border-slate-200 dark:border-slate-700"
+                          : "border-green-300 bg-green-50 dark:border-green-800 dark:bg-green-950"
+                        }`}
+                    >
+                      <p className="text-sm font-semibold text-slate-800 dark:text-white">
+                        {notification.title}
+                      </p>
+
+                      <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                        {notification.message}
+                      </p>
+
+                      <p className="mt-1 text-xs text-slate-400">
+                        {notification.type === "overdue"
+                          ? "Past due date"
+                          : "Upcoming due date"}
+                      </p>
+                    </button>
+                  ))
+                )}
+
               </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setNotificationOpen(false);
+                  onNavigate("notifications");
+                }}
+                className="mt-4 w-full rounded-lg bg-green-600 px-3 py-2 text-sm font-medium text-white hover:bg-green-700"
+              >
+                Notification Settings
+              </button>
+
             </div>
           )}
         </div>
