@@ -5,9 +5,17 @@ import { useState } from "react";
 
 export function NotificationSettings() {
 
-    const [taskReminder, setTaskReminder] = useState(true);
-    const [dueDateAlert, setDueDateAlert] = useState(true);
-    const [overdueAlert, setOverdueAlert] = useState(true);
+    const [taskReminder, setTaskReminder] = useState(() => {
+        return localStorage.getItem("task-reminder") !== "false";
+    });
+
+    const [dueDateAlert, setDueDateAlert] = useState(() => {
+        return localStorage.getItem("due-date-alert") !== "false";
+    });
+
+    const [overdueAlert, setOverdueAlert] = useState(() => {
+        return localStorage.getItem("overdue-alert") !== "false";
+    });
     return (
         <div className="space-y-6">
 
@@ -49,7 +57,11 @@ export function NotificationSettings() {
                         <input
                             type="checkbox"
                             checked={taskReminder}
-                            onChange={(e) => setTaskReminder(e.target.checked)}
+                            onChange={(e) => {
+                                const checked = e.target.checked;
+                                setTaskReminder(checked);
+                                localStorage.setItem("task-reminder", String(checked));
+                            }}
                             className="size-5 accent-green-600"
                         />
                     </div>
@@ -68,7 +80,11 @@ export function NotificationSettings() {
                         <input
                             type="checkbox"
                             checked={dueDateAlert}
-                            onChange={(e) => setDueDateAlert(e.target.checked)}
+                            onChange={(e) => {
+                                const checked = e.target.checked;
+                                setDueDateAlert(checked);
+                                localStorage.setItem("due-date-alert", String(checked));
+                            }}
                             className="size-5 accent-green-600"
                         />
                     </div>
