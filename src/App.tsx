@@ -57,6 +57,7 @@ export default function App() {
       onNavigate={handleNavigate}
       search={search}
       onSearchChange={setSearch}
+      todos={todoState.todos}
     >
       {activePage === "dashboard" && (
         <Dashboard {...todoState} />
