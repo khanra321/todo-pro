@@ -1,4 +1,4 @@
-
+import type { Todo } from "../../features/todos/types/todo.types";
 import { useState } from "react";
 import type { ReactNode } from "react";
 
@@ -14,6 +14,7 @@ type DashboardLayoutProps = {
   onNavigate: (page: string) => void;
   search :string;
   onSearchChange: (value: string) => void;
+  todos: Todo[];
 };
 
 export function DashboardLayout({
@@ -24,6 +25,7 @@ export function DashboardLayout({
   onNavigate,
   search,
   onSearchChange,
+  todos,
 }: DashboardLayoutProps) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
@@ -44,6 +46,7 @@ export function DashboardLayout({
         search = {search}
         onSearchChange={onSearchChange}
         onNavigate={onNavigate}
+        todos={todos}
       />
 
       {/* Main Layout */}
