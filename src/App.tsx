@@ -7,7 +7,7 @@ import { DashboardLayout } from "./components/layout/DashboardLayout";
 import { TodoManagement } from "./features/todos/components/TodoManagement";
 import { Profile } from "./features/todos/components/Profile";
 import { NotificationSettings } from "./features/todos/components/NotificationSettings";
-
+import { Settings } from "./features/todos/components/Settings";
 
 
 export default function App() {
@@ -18,7 +18,11 @@ export default function App() {
   // Header Search
   const { search, setSearch, } = todoState;
 
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    return localStorage.getItem("todo-theme") === "dark"
+      ? "dark"
+      : "light";
+  });
   const [activePage, setActivePage] = useState("dashboard");
 
   useEffect(() => {
@@ -26,6 +30,7 @@ export default function App() {
       "dark",
       theme === "dark"
     );
+    localStorage.setItem("todo-theme", theme);
   }, [theme]);
 
   useEffect(() => {
@@ -148,9 +153,14 @@ export default function App() {
 
 
       {activePage === "settings" && (
-        <h2 className="text-2xl font-bold">Settings</h2>
+        <Settings
+          theme={theme}
+          onThemeToggle={() =>
+            setTheme((prev) => (prev === "light" ? "dark" : "light"))
+          }
+          onNavigate={handleNavigate}
+        />
       )}
-
       {activePage === "profile" && <Profile />}
 
       {activePage === "notifications" && (
