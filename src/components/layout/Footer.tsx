@@ -1,4 +1,8 @@
-export function Footer() {
+type FooterProps = {
+  onNavigate: (page: string) => void;
+};
+
+export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="border-t border-slate-200 bg-white px-6 py-4 dark:border-slate-700 dark:bg-slate-900">
 
@@ -12,19 +16,21 @@ export function Footer() {
         {/* Footer Links */}
         <div className="flex items-center gap-5">
 
-          <a
-            href="#about"
+          <button
+            type="button"
+            onClick={() => onNavigate("about")}
             className="text-sm text-slate-500 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
           >
             About
-          </a>
+          </button>
 
-          <a
-            href="#help"
+          <button
+            type="button"
+            onClick={() => onNavigate("help")}
             className="text-sm text-slate-500 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
           >
             Help
-          </a>
+          </button>
 
           <span className="text-xs text-slate-400">
             Version 1.0.0
