@@ -8,7 +8,7 @@ import { TodoManagement } from "./features/todos/components/TodoManagement";
 import { Profile } from "./features/todos/components/Profile";
 import { NotificationSettings } from "./features/todos/components/NotificationSettings";
 import { Settings } from "./features/todos/components/Settings";
-
+import { Help } from "./features/todos/components/Help";
 
 export default function App() {
 
@@ -166,6 +166,7 @@ export default function App() {
       {activePage === "notifications" && (
         <NotificationSettings />
       )}
+      {activePage === "help" && <Help />}
     </DashboardLayout>
   );
 }
