@@ -83,7 +83,7 @@ export function DashboardLayout({
 
           {/* Footer */}
           <div className="mt-auto">
-            <Footer />
+            <Footer onNavigate={onNavigate} />
           </div>
           
         </main>
