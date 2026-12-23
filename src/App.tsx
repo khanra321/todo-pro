@@ -9,6 +9,8 @@ import { Profile } from "./features/todos/components/Profile";
 import { NotificationSettings } from "./features/todos/components/NotificationSettings";
 import { Settings } from "./features/todos/components/Settings";
 import { Help } from "./features/todos/components/Help";
+import { About } from "./features/todos/components/About"
+
 
 export default function App() {
 
@@ -167,6 +169,9 @@ export default function App() {
         <NotificationSettings />
       )}
       {activePage === "help" && <Help />}
+      
+      {activePage === "about" && <About />}
+
     </DashboardLayout>
   );
 }
