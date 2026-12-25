@@ -110,7 +110,7 @@ export function Help() {
       {/* Support */}
       <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
         <h3 className="text-lg font-semibold text-slate-800 dark:text-white">
-          Need More Help?
+          Need More Help ?
         </h3>
 
         <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
